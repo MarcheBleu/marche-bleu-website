@@ -2,10 +2,39 @@
 // Home-page event spotlight, styled as a ticket. Content lives in
 // FEATURED_EVENT (src/config.ts). Tickets are sold externally, so the button
 // opens the ticket page in a new tab.
-import { FEATURED_EVENT } from "../config";
+import { FEATURED_EVENT, SITE, CONTACT } from "../config";
 
 const event = FEATURED_EVENT;
 const isOver = event ? new Date(event.endsAt).getTime() < Date.now() : true;
+
+// Event structured data so search engines can show the dates.
+const jsonLd = event && {
+  "@context": "https://schema.org",
+  "@type": "Event",
+  name: event.title,
+  description: event.description,
+  startDate: event.startsAt,
+  endDate: event.endsAt,
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  eventStatus: "https://schema.org/EventScheduled",
+  location: {
+    "@type": "Place",
+    name: SITE.name,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: CONTACT.addressLine1,
+      addressLocality: "Fort Worth",
+      addressRegion: "TX",
+      postalCode: "76109",
+      addressCountry: "US",
+    },
+  },
+  organizer: { "@type": "Organization", name: SITE.name, url: SITE.domain },
+  offers: [
+    { "@type": "Offer", name: "Wrap Ticket", price: "10", priceCurrency: "USD", url: event.ticketUrl },
+    { "@type": "Offer", name: "Bring Your Own", price: "0", priceCurrency: "USD", url: event.ticketUrl },
+  ],
+};
 ---
 
 {event && !isOver && (
@@ -15,34 +44,27 @@ const isOver = event ? new Date(event.endsAt).getTime() < Date.now() : true;
     aria-labelledby="event-title"
     data-ends-at={event.endsAt}
   >
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <div class="container">
       <article class="event-ticket">
         <div class="event-main">
           <span class="script-accent">{event.eyebrow}</span>
           <h2 id="event-title">{event.title}</h2>
           <p class="event-desc">{event.description}</p>
-          <ul class="event-perks" aria-label="Included">
-            <li>Wine</li>
-            <li>Gift wrapping</li>
+          <ul class="event-perks">
+            {event.highlights.map((h) => <li>{h}</li>)}
           </ul>
         </div>
         <div class="event-stub">
-          {event.date ? (
-            <p class="event-when">
-              <span class="event-date">{event.date}</span>
-              {event.time && <span class="event-time">{event.time}</span>}
-            </p>
-          ) : (
-            <p class="event-when">
-              <span class="event-date">Holiday Event</span>
-              <span class="event-time">Details on the ticket page</span>
-            </p>
-          )}
+          <p class="event-when">
+            <span class="event-date">{event.date}</span>
+            <span class="event-time">{event.time}</span>
+          </p>
           <a class="btn-order" href={event.ticketUrl} target="_blank" rel="noopener">
             {event.ctaLabel}
             <span class="visually-hidden"> for {event.title}, opens Cocoa Tickets in a new tab</span>
           </a>
-          <p class="event-note">Tickets sold via Cocoa Tickets</p>
+          <p class="event-note">{event.priceNote}</p>
         </div>
       </article>
     </div>

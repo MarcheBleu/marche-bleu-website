@@ -62,26 +62,36 @@ export const ANNOUNCEMENT = "";
 // Featured event, highlighted on the home page just below the hero.
 // Tickets are sold on Cocoa Tickets (we have no payment processor on-site),
 // so the CTA links out. Set FEATURED_EVENT to null to hide the section.
-// `date` / `time` are optional: leave them "" and the card still reads fine.
-// `endsAt` (ISO, Central time) hides the section automatically once the
+// `startsAt` feeds search-engine event data. `endsAt` (ISO, Central time) hides the section automatically once the
 // event is over, both at build time and in the visitor's browser.
+// Details copied from the Cocoa Tickets listing on 2026-12-01.
 export const FEATURED_EVENT: {
   title: string;
   eyebrow: string;
-  date: string; // e.g. "Thursday, December 11"
-  time: string; // e.g. "6 – 8 pm"
+  date: string;
+  time: string;
   description: string;
+  highlights: string[];
+  priceNote: string;
   ticketUrl: string;
   ctaLabel: string;
+  startsAt: string;
   endsAt: string;
 } | null = {
   title: "Wrap & Sip",
-  eyebrow: "Upcoming Event",
-  date: "", // CONFIRM with owner
-  time: "", // CONFIRM with owner
+  eyebrow: "Holiday Event",
+  date: "December 14 & 15",
+  time: "5 – 7 pm",
   description:
-    "An evening of wine and holiday gift wrapping at Marché Bleu. Pour a glass and get your gifts ready for the season.", // CONFIRM copy
+    "Make your holiday to-do list a little merrier. Bring your unwrapped gifts, gather with friends, and enjoy a cozy evening of gift wrapping, festive sips, and holiday cheer.",
+  highlights: [
+    "15% off wine by the glass",
+    "10% off wine by the bottle",
+    "Wrapping station with paper, ribbon & more",
+  ],
+  priceNote: "$10 wrap ticket · Free if you bring your own supplies",
   ticketUrl: "https://events.cocoatickets.com/marche-bleu/wrap-sip-at-marche-bleu",
-  ctaLabel: "Get Tickets",
-  endsAt: "2026-12-31T23:59:00-06:00", // CONFIRM: set to the event's end time
+  ctaLabel: "Reserve Your Spot",
+  startsAt: "2026-12-14T17:00:00-06:00",
+  endsAt: "2026-12-15T19:00:00-06:00",
 };

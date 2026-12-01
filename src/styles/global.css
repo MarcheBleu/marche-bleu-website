@@ -1033,22 +1033,29 @@ button.btn-order {
 }
 
 .event-perks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  display: grid;
+  gap: 0.4rem;
   list-style: none;
   margin: 1.25rem 0 0;
   padding: 0;
 }
 
 .event-perks li {
-  border: 1px solid var(--taupe);
-  border-radius: 999px;
-  padding: 0.25rem 0.85rem;
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  position: relative;
+  padding-left: 1.4rem;
+  font-size: 0.92rem;
   color: var(--navy);
+}
+
+.event-perks li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.55em;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--gold);
+  transform: rotate(45deg);
 }
 
 .event-stub {
@@ -1088,6 +1095,7 @@ button.btn-order {
 
 .event-note {
   margin: 0;
+  max-width: 14rem;
   font-size: 0.78rem;
   letter-spacing: 0.06em;
   color: var(--ink-soft);
