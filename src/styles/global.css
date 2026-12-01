@@ -937,3 +937,189 @@ button.btn-order {
   font-size: 0.8rem;
   color: var(--slate-blue);
 }
+
+/* ---------- Utilities ---------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Featured event (home page, ticket-style) ---------- */
+.section--navy {
+  background: var(--navy);
+  color: var(--cream);
+}
+
+/* Hero pill that points down to the spotlight. */
+.hero-event {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+  padding: 0.45rem 1.1rem 0.45rem 0.5rem;
+  border: 1px solid rgba(244, 239, 234, 0.45);
+  border-radius: 999px;
+  background: rgba(35, 47, 59, 0.45);
+  color: #fff;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  backdrop-filter: blur(4px);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.hero-event:hover {
+  border-color: var(--gold);
+  background: rgba(35, 47, 59, 0.7);
+}
+
+.hero-event-tag {
+  background: var(--gold);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.event-spotlight {
+  scroll-margin-top: 5rem;
+}
+
+.event-ticket {
+  --notch: 1.1rem;
+  display: grid;
+  grid-template-columns: 1fr 19rem;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: var(--radius);
+  max-width: 56rem;
+  margin: 0 auto;
+  /* Ticket notches where the stub tears off. */
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at calc(100% - 19rem) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at calc(100% - 19rem) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at calc(100% - 19rem) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at calc(100% - 19rem) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+
+.event-main {
+  padding: clamp(2rem, 5vw, 3rem);
+  border-top: 4px solid var(--gold);
+  border-top-left-radius: var(--radius);
+}
+
+.event-main .script-accent {
+  color: var(--gold);
+}
+
+.event-main h2 {
+  font-size: clamp(1.9rem, 5vw, 2.7rem);
+  margin-bottom: 0.4em;
+}
+
+.event-desc {
+  color: var(--ink-soft);
+  max-width: 30rem;
+}
+
+.event-perks {
+  display: grid;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+}
+
+.event-perks li {
+  position: relative;
+  padding-left: 1.4rem;
+  font-size: 0.92rem;
+  color: var(--navy);
+}
+
+.event-perks li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.55em;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.event-stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.1rem;
+  padding: 2.25rem 1.75rem;
+  background: #fffdfb;
+  border-left: 2px dashed var(--taupe);
+  border-top: 4px solid var(--gold);
+  border-top-right-radius: var(--radius);
+}
+
+.event-when {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.event-date {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.event-time {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.event-note {
+  margin: 0;
+  max-width: 14rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 48rem) {
+  .event-ticket {
+    grid-template-columns: 1fr;
+    -webkit-mask: none;
+    mask: none;
+  }
+
+  .event-main {
+    border-top-right-radius: var(--radius);
+  }
+
+  .event-stub {
+    border-left: 0;
+    border-top: 2px dashed var(--taupe);
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+}
+
+/* Give the hero event pill room above the Scroll cue. */
+.hero-inner:has(.hero-event) {
+  padding-bottom: 6.5rem;
+}

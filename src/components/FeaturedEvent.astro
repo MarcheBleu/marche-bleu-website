@@ -1,0 +1,83 @@
+---
+// Home-page event spotlight, styled as a ticket. Content lives in
+// FEATURED_EVENT (src/config.ts). Tickets are sold externally, so the button
+// opens the ticket page in a new tab.
+import { FEATURED_EVENT, SITE, CONTACT } from "../config";
+
+const event = FEATURED_EVENT;
+const isOver = event ? new Date(event.endsAt).getTime() < Date.now() : true;
+
+// Event structured data so search engines can show the dates.
+const jsonLd = event && {
+  "@context": "https://schema.org",
+  "@type": "Event",
+  name: event.title,
+  description: event.description,
+  startDate: event.startsAt,
+  endDate: event.endsAt,
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  eventStatus: "https://schema.org/EventScheduled",
+  location: {
+    "@type": "Place",
+    name: SITE.name,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: CONTACT.addressLine1,
+      addressLocality: "Fort Worth",
+      addressRegion: "TX",
+      postalCode: "76109",
+      addressCountry: "US",
+    },
+  },
+  organizer: { "@type": "Organization", name: SITE.name, url: SITE.domain },
+  offers: [
+    { "@type": "Offer", name: "Wrap Ticket", price: "10", priceCurrency: "USD", url: event.ticketUrl },
+    { "@type": "Offer", name: "Bring Your Own", price: "0", priceCurrency: "USD", url: event.ticketUrl },
+  ],
+};
+---
+
+{event && !isOver && (
+  <section
+    class="section section--navy event-spotlight"
+    id="event"
+    aria-labelledby="event-title"
+    data-ends-at={event.endsAt}
+  >
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <div class="container">
+      <article class="event-ticket">
+        <div class="event-main">
+          <span class="script-accent">{event.eyebrow}</span>
+          <h2 id="event-title">{event.title}</h2>
+          <p class="event-desc">{event.description}</p>
+          <ul class="event-perks">
+            {event.highlights.map((h) => <li>{h}</li>)}
+          </ul>
+        </div>
+        <div class="event-stub">
+          <p class="event-when">
+            <span class="event-date">{event.date}</span>
+            <span class="event-time">{event.time}</span>
+          </p>
+          <a class="btn-order" href={event.ticketUrl} target="_blank" rel="noopener">
+            {event.ctaLabel}
+            <span class="visually-hidden"> for {event.title}, opens Cocoa Tickets in a new tab</span>
+          </a>
+          <p class="event-note">{event.priceNote}</p>
+        </div>
+      </article>
+    </div>
+  </section>
+)}
+
+<script>
+  // The site is static, so also hide the spotlight in the browser once the
+  // event has ended, in case the site hasn't been rebuilt since.
+  const el = document.querySelector<HTMLElement>(".event-spotlight");
+  const ends = el?.dataset.endsAt ? Date.parse(el.dataset.endsAt) : NaN;
+  if (ends < Date.now()) {
+    el?.remove();
+    document.querySelector(".hero-event")?.remove();
+  }
+</script>
