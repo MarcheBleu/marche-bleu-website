@@ -58,3 +58,30 @@ export const ANNOUNCEMENT = "";
 // Catering submissions are handled by Netlify Forms; the recipient email is
 // configured in the Netlify dashboard (Forms → Notifications), not in code.
 // Recipient (per owner): marchebleutx@gmail.com — set this up on first deploy.
+
+// Featured event, highlighted on the home page just below the hero.
+// Tickets are sold on Cocoa Tickets (we have no payment processor on-site),
+// so the CTA links out. Set FEATURED_EVENT to null to hide the section.
+// `date` / `time` are optional: leave them "" and the card still reads fine.
+// `endsAt` (ISO, Central time) hides the section automatically once the
+// event is over, both at build time and in the visitor's browser.
+export const FEATURED_EVENT: {
+  title: string;
+  eyebrow: string;
+  date: string; // e.g. "Thursday, December 11"
+  time: string; // e.g. "6 – 8 pm"
+  description: string;
+  ticketUrl: string;
+  ctaLabel: string;
+  endsAt: string;
+} | null = {
+  title: "Wrap & Sip",
+  eyebrow: "Upcoming Event",
+  date: "", // CONFIRM with owner
+  time: "", // CONFIRM with owner
+  description:
+    "An evening of wine and holiday gift wrapping at Marché Bleu. Pour a glass and get your gifts ready for the season.", // CONFIRM copy
+  ticketUrl: "https://events.cocoatickets.com/marche-bleu/wrap-sip-at-marche-bleu",
+  ctaLabel: "Get Tickets",
+  endsAt: "2026-12-31T23:59:00-06:00", // CONFIRM: set to the event's end time
+};
